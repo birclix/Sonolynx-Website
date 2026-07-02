@@ -1,12 +1,15 @@
 // TanStack Start configuration for SonuLabs.
-// Plugins include: tanstackStart, viteReact, tailwindcss, tsConfigPaths.
+// Vercel: Nitro adapter (VERCEL=1). Fly.io / Cloudflare: default Cloudflare build output.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { nitro } from "nitro/vite";
 
-// Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-// @cloudflare/vite-plugin builds from this — wrangler.jsonc main alone is insufficient.
+const isVercel = process.env.VERCEL === "1";
+
 export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
-  // Production target: Fly.io (via Docker + Hono shim)
+  // Cloudflare plugin conflicts with Nitro; disable on Vercel builds.
+  cloudflare: isVercel ? false : undefined,
+  plugins: isVercel ? [nitro()] : [],
 });
