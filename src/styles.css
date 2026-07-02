@@ -1,0 +1,444 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Premium Healthcare SaaS Design System */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-teal: var(--teal);
+  --color-teal-50: var(--teal-50);
+  --color-teal-100: var(--teal-100);
+  --color-teal-200: var(--teal-200);
+  --color-teal-300: var(--teal-300);
+  --color-teal-400: var(--teal-400);
+  --color-teal-500: var(--teal-500);
+  --color-teal-600: var(--teal-600);
+  --color-teal-700: var(--teal-700);
+  --color-teal-800: var(--teal-800);
+  --color-teal-900: var(--teal-900);
+  --color-cyan: var(--cyan);
+  --color-cyan-50: var(--cyan-50);
+  --color-cyan-100: var(--cyan-100);
+  --color-cyan-200: var(--cyan-200);
+  --color-cyan-300: var(--cyan-300);
+  --color-cyan-400: var(--cyan-400);
+  --color-cyan-500: var(--cyan-500);
+  --color-cyan-600: var(--cyan-600);
+  --color-cyan-700: var(--cyan-700);
+  --color-cyan-800: var(--cyan-800);
+  --color-cyan-900: var(--cyan-900);
+  --color-sky: var(--sky);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* SonuLabs — Premium Healthcare SaaS Light Theme */
+  --radius: 0.875rem;
+
+  /* Core backgrounds — soft white and slate */
+  --background: #ffffff;
+  --foreground: #0f172a; /* Slate-900 */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  /* Primary — professional medical blue */
+  --primary: #0d295d;
+  --primary-foreground: #ffffff;
+
+  /* Secondary surfaces — soft light grays */
+  --secondary: #f1f5f9; /* Slate-100 */
+  --secondary-foreground: #475569; /* Slate-600 */
+
+  /* Muted — de-emphasized text/bg */
+  --muted: #f8fafc; /* Slate-50 */
+  --muted-foreground: #64748b; /* Slate-500 */
+
+  /* Accent — professional cyan */
+  --accent: #1d4ed8;
+  --accent-foreground: #ffffff;
+
+  /* State colors */
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b;
+
+  /* Borders — soft and low contrast */
+  --border: #e2e8f0; /* Slate-200 */
+  --input: #cbd5e1; /* Slate-300 */
+  --ring: #0d295d;
+
+  /* Color aliases */
+  --teal: #0d295d;
+  --cyan: #1d4ed8;
+  --sky: #2563eb;
+  --teal-50: #eef4ff;
+  --teal-100: #dbe6ff;
+  --teal-200: #bfd0ff;
+  --teal-300: #92b3ff;
+  --teal-400: #648eff;
+  --teal-500: #3968f5;
+  --teal-600: #0d295d;
+  --teal-700: #0b234f;
+  --teal-800: #0a1d40;
+  --teal-900: #07162e;
+  --cyan-50: #eff6ff;
+  --cyan-100: #dbeafe;
+  --cyan-200: #bfdbfe;
+  --cyan-300: #93c5fd;
+  --cyan-400: #60a5fa;
+  --cyan-500: #3b82f6;
+  --cyan-600: #2563eb;
+  --cyan-700: #1d4ed8;
+  --cyan-800: #1e40af;
+  --cyan-900: #172554;
+
+  /* Gradients — soft and airy */
+  --gradient-hero:
+    radial-gradient(circle at 100% 0%, rgba(13, 41, 93, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(29, 78, 216, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+
+  --gradient-glow: radial-gradient(circle at 50% 0%, rgba(13, 41, 93, 0.12) 0%, transparent 70%);
+  --gradient-primary: linear-gradient(135deg, #0d295d 0%, #1d4ed8 100%);
+  --gradient-card: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(248, 250, 252, 0.8) 100%
+  );
+
+  /* Shadows — soft, multi-layered */
+  --shadow-glow: 0 0 50px -10px rgba(13, 41, 93, 0.16);
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-primary: 0 4px 14px -2px rgba(13, 41, 93, 0.22);
+
+  /* Charts */
+  --chart-1: #0d295d;
+  --chart-2: #1d4ed8;
+  --chart-3: #2563eb;
+  --chart-4: #60a5fa;
+  --chart-5: #93c5fd;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #475569;
+  --sidebar-primary: #0d295d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0d295d;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      system-ui,
+      sans-serif;
+  }
+
+  body {
+    background: var(--background);
+    background-color: var(--background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: #0f172a; /* Slate-900 */
+  }
+}
+
+@layer utilities {
+  /* Polished glass effect for light theme */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px) saturate(1.8);
+    -webkit-backdrop-filter: blur(12px) saturate(1.8);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+  }
+
+  /* Soft card hover */
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 30px -5px rgba(0, 0, 0, 0.05),
+      0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border-color: rgba(13, 41, 93, 0.2);
+  }
+
+  /* Subtle teal glow */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  /* Standard card shadow */
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Text gradient — teal to cyan */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Gradient utilities */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  /* Subtle dot-grid background for light theme */
+  .bg-grid {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1.2px, transparent 1.2px);
+    background-size: 32px 32px;
+  }
+
+  /* Premium Card Design — Layered Depth */
+  .premium-card {
+    background: white;
+    border: 1px solid rgba(226, 232, 240, 0.6); /* Slate-200/60 */
+    box-shadow:
+      0 1px 3px 0 rgba(0, 0, 0, 0.02),
+      0 1px 2px -1px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 40px -12px rgba(0, 0, 0, 0.08),
+      0 0 0 1px rgba(13, 41, 93, 0.08);
+    border-color: rgba(13, 41, 93, 0.2);
+  }
+
+  /* Problem Card — Always Shadowed, Zoom on Hover */
+  .problem-card {
+    background: white;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow:
+      0 20px 40px -12px rgba(0, 0, 0, 0.06),
+      0 0 0 1px rgba(13, 41, 93, 0.03);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .problem-card:hover {
+    border-color: rgba(13, 41, 93, 0.3);
+    box-shadow:
+      0 30px 60px -12px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(13, 41, 93, 0.1);
+  }
+
+  /* Refined Icon Box */
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.25rem;
+    background: #f8fafc; /* Slate-50 */
+    border: 1px solid #f1f5f9; /* Slate-100 */
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.8),
+      0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+  }
+
+  .group:hover .icon-box {
+    background: #eff6ff; /* Blue-50 */
+    border-color: #dbe6ff; /* Blue-100 */
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px -2px rgba(13, 41, 93, 0.15);
+  }
+
+  /* Fine line grid for light theme */
+  .bg-grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Section tint for light theme */
+  .section-tint {
+    background: linear-gradient(180deg, #ffffff, #f8fafc 50%, #ffffff);
+  }
+
+  /* Refined eyebrow label for light theme */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(13, 41, 93, 0.14);
+    background: rgba(13, 41, 93, 0.06);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #0d295d;
+  }
+
+  /* Feature icon pill for light theme */
+  .icon-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: #f1f5f9; /* Slate-100 */
+    border: 1px solid #e2e8f0; /* Slate-200 */
+    color: #0d295d;
+    transition: all 0.3s ease;
+  }
+
+  .group:hover .icon-pill,
+  .icon-pill-hover:hover .icon-pill {
+    background: #eff6ff; /* Blue-50 */
+    color: #0d295d;
+    box-shadow: 0 20px 40px -12px rgba(13, 41, 93, 0.2);
+  }
+
+  /* Animated pulse dot for light theme */
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #0d295d;
+    box-shadow: 0 0 0 0 rgba(13, 41, 93, 0.4);
+    animation: pulse-ring 2.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgba(13, 41, 93, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgba(13, 41, 93, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(13, 41, 93, 0);
+    }
+  }
+
+  /* Shimmer effect for light theme */
+  @keyframes shimmer-light {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .shimmer-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.02) 50%, transparent 100%);
+    animation: shimmer-light 3s ease-in-out infinite;
+  }
+
+  @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .shimmer-line::after,
+    .pulse-dot,
+    .glow,
+    .glow-primary,
+    .card-hover:hover,
+    .premium-card:hover,
+    .problem-card:hover,
+    .group:hover .icon-box,
+    .group:hover .icon-pill,
+    .icon-pill-hover:hover .icon-pill {
+      animation: none !important;
+      transform: none !important;
+      box-shadow: inherit;
+    }
+  }
+}
